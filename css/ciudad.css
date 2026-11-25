@@ -6,7 +6,7 @@
    ========================================================================= */
 
 /* ---------- Portada e intro ---------- */
-.hero{position:relative;height:max(600px, 100svh);overflow:hidden}
+.hero{position:relative;isolation:isolate;height:max(600px, 100svh);overflow:hidden}
 /* Abajo, un fundido corto hacia la lista de proyectos */
 .hero::before{content:"";position:absolute;inset:auto 0 0;height:64px;z-index:1;pointer-events:none;background:linear-gradient(to top, var(--bg), transparent)}
 .intro-home{position:absolute;left:calc(max(0px, (100vw - var(--wide)) / 2) + max(var(--gut), env(safe-area-inset-left, 0px)));   /* mismo borde que la barra */

@@ -1,0 +1,23 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<!-- Imagen 4:3 (1200×900) de la tarjeta de Pujobaixo en «Sobre mí»: la foto del conductor con la consulta de Supabase,
+     la misma composición que el bloque «Resultado» del caso (.stat.is-photo), con la consulta más grande para que se lea
+     en la tarjeta. Va a img/pujobaixo/pb-consulta.jpg. Se captura con Chrome headless a 1200×900. -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;width:1200px;height:900px;overflow:hidden;background:#15161C}
+.ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:42% 40%}
+.g{position:absolute;inset:0;background:linear-gradient(to top, rgba(14,14,22,.88) 0%, rgba(14,14,22,.55) 40%, rgba(14,14,22,0) 68%)}
+.sql{position:absolute;right:48px;bottom:48px;width:640px;border-radius:26px;overflow:hidden;color:#fff;
+  background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.24);-webkit-backdrop-filter:blur(20px) saturate(1.2);backdrop-filter:blur(20px) saturate(1.2);
+  font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace}
+pre{margin:0;padding:30px 34px;font:500 31px/1.55 ui-monospace,"SF Mono",Menlo,monospace;white-space:pre-wrap}
+.k{color:#A9BEFF}.f{color:rgba(255,255,255,.62)}
+.res{padding:20px 34px;border-top:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font-size:27px;display:flex;flex-direction:column;gap:4px}
+.res span{color:rgba(255,255,255,.66);font-size:24px}.res b{font-size:34px}
+.cap{padding:14px 34px 16px;border-top:2px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);font:500 22px/1.3 Figtree,system-ui,sans-serif;color:rgba(255,255,255,.7)}
+</style></head><body>
+<img class="ph" src="../img/pujobaixo/portada-plazas-libres.webp" alt="">
+<div class="g"></div>
+<div class="sql"><pre><span class="k">select</span> <span class="f">count</span>(*) <span class="k">as</span> perfiles_registrados
+<span class="k">from</span> auth.users;</pre><div class="res"><span>perfiles_registrados</span><b>111</b></div><div class="cap">Consulta en Supabase, 10 de noviembre de 2026</div></div>
+</body></html>

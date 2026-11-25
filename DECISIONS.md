@@ -2,7 +2,7 @@
 
 Formato: decisión · porqué · descartado. Orden temático, no cronológico. Añadir al final de cada bloque. Leer primero el **Estado actual**; las decisiones superadas están al final, en el **Historial**.
 
-## Estado actual (vigente a 2026-11-05)
+## Estado actual (vigente a 2026-11-25)
 
 Lo que hoy es verdad, en una línea cada cosa; el porqué está en la entrada que se cita. Si una decisión cambia, se actualiza aquí y la entrada vieja pasa al **Historial**.
 
@@ -23,7 +23,7 @@ Lo que hoy es verdad, en una línea cada cosa; el porqué está en la entrada qu
 - Desde 1100 px: caso a 20/32 px en 45 rem (~75 caracteres por línea) con figuras y parejas a 60 rem; CV a 17 px en 46 rem; botones a 16 px y 52 px de alto. (*Lectura en escritorio*)
 
 **Portfolio nuevo (ciudad isométrica)**
-- Es la portada oficial desde 2026-11-10: `davidchia.es` y `davidchia.es/en/`, con GoatCounter. Su fuente es `~/Desktop/portfolio-david-chia`; aquí solo se copia. La web anterior se conserva en `portada-anterior.html` (con `noindex`), `k-rooms-completo.html` y `cv.html`; `/nuevo/` redirige a la raíz. (*El portfolio nuevo pasa a ser la portada*)
+- Es la portada oficial desde 2026-11-10: `davidchia.es` y `davidchia.es/en/`, con GoatCounter. Se edita en este repositorio, que es su única fuente (*Un solo repositorio para el portfolio*). La web anterior se conserva en `portada-anterior.html` (con `noindex`), `k-rooms-completo.html` y `cv.html`; `/nuevo/` redirige a la raíz. (*El portfolio nuevo pasa a ser la portada*)
 
 **Técnica**
 - Sitio estático sin build; caché con `?v=` (`scripts/bump-version.sh`, que también versiona el vídeo de la card). Medición con GoatCounter sin cookies. La animación de la card se genera con `scripts/render-k-rooms-flow.py`.
@@ -153,6 +153,10 @@ Lo que hoy es verdad, en una línea cada cosa; el porqué está en la entrada qu
 **Portfolio nuevo en /nuevo/ antes de sustituir la portada (2026-11-10).** El portfolio nuevo (una ciudad isométrica con Pagopero, Pujo Baixo y K Rooms, páginas de caso, «Sobre mí» e inglés) sustituirá a esta portada. Antes se publica en `/nuevo/` para probarlo con la URL real y en móviles reales sin tocar la web actual. Va con `noindex` (es una copia de prueba) y sin GoatCounter (no mezclar visitas de prueba con la línea base). Es una copia: se edita en `~/Desktop/portfolio-david-chia` y se vuelve a copiar aquí sin `herramientas/`. Descartado: sustituir la portada directamente, porque antes hay que resolver los conflictos de `k-rooms.html` (el caso largo, al que enlaza el portfolio nuevo), la medición, `cv.html` y la galería de Dribbble (ver `ROADMAP.md`).
 
 **El portfolio nuevo pasa a ser la portada (2026-11-10).** David lo validó en `/nuevo/` y pidió que la navegación pase por él sin borrar la web anterior. Lo nuevo ocupa la raíz (`index.html`, `pagopero.html`, `pujobaixo.html`, `k-rooms.html`, `sobre-mi.html`, `css/`, `js/`, `img/`, `video/`, `en/`). Lo anterior se renombra para no chocar: `index.html` → `portada-anterior.html` (con `noindex`, ya no es la portada) y `k-rooms.html` → `k-rooms-completo.html` (el caso largo; «Ver todo el case study» del portfolio nuevo enlaza aquí), con sus versiones en `en/` y los enlaces internos corregidos. `cv.html` y los PDF del CV se mantienen. `/nuevo/` pasa a redirigir a la misma página en la raíz, para no romper enlaces ya compartidos. Medición: `analytics.js` se añade a las páginas nuevas (cuenta visitas; los eventos están pensados para el marcado anterior y habrá que adaptarlos). Descartado: mover la web anterior a una carpeta (habría que reescribir todas sus rutas relativas).
+
+**Un solo repositorio para el portfolio (2026-11-25).** La fuente vivía en `~/Desktop/portfolio-david-chia` (git local, sin remoto) y se copiaba aquí con `publicar.sh`. Claude trabaja desde GitHub y solo llegaba a esa carpeta si se conectaba en la sesión; sin ella no podía editar (la copia se pisaría en la siguiente publicación) y el flujo se rompía. Se pasa al modelo de Pujobaixo: este repositorio es la fuente y lo publicado a la vez, y el Mac trabaja con un clon (`git pull` antes de empezar). Antes de migrar se comprobó que lo publicado coincidía con la fuente (0 diferencias, quitando `?v=` y `analytics.js`) y que `generar-ingles.py` da las mismas páginas `en/` ejecutado aquí. Se traen `herramientas/` y el README (ahora `PORTFOLIO.md`); `publicar.sh` desaparece y `bump-version.sh` versiona también `css/` y `js/`. Por ser el repo público, `herramientas/originales/` queda fuera de git y los nombres reales del script de anonimizar se sustituyen. La carpeta del Escritorio se conserva como archivo (tiene el historial anterior y los originales). Descartado: subir la carpeta del Escritorio como segundo repo (mantiene dos copias y el paso de publicar).
+
+**Capas de la portada en móvil: `.hero` aísla su contenido (2026-11-25).** Las tarjetas del mapa (`.mcards`, z-index 16 en móvil) y el `h1` (16) pasaban por encima de la barra superior (`.back-nav`, 15) al hacer scroll, porque `.hero` no creaba contexto de apilamiento. `isolation:isolate` en `.hero`: todo el mapa queda bajo la barra y bajo la botonera inferior (`.fab`, 14). Descartado: subir el z-index de la barra (frágil, obliga a perseguir números).
 
 ## Errores que condicionan cómo trabajar
 

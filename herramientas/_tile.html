@@ -1,0 +1,16 @@
+<!doctype html><html><head><meta charset="utf-8">
+<!-- Pieza 4:5 (1200×1500): móvil con la captura caps/<s>.png sobre un fondo de color. Uso: _tile.html#s=nombre&bg=F9E5CB[&dark=1][&sbg=FFFFFF] -->
+<style>
+html,body{margin:0;width:1200px;height:1500px;overflow:hidden}
+body{display:grid;place-items:center;background:var(--bg)}
+.phone{position:relative;padding:16px;border-radius:84px;background:#141415;box-shadow:0 0 0 2px #2b2b2e inset,0 50px 90px -40px rgba(60,40,20,.45),0 18px 36px -18px rgba(60,40,20,.25)}
+.screen{position:relative;width:580px;border-radius:68px;overflow:hidden;background:#F7F4ED}
+.status{height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 46px 0 52px;font:600 21px/1 -apple-system,"SF Pro Text",system-ui,sans-serif;color:#1D1B18}
+.island{position:absolute;left:50%;top:14px;width:150px;height:42px;margin-left:-75px;border-radius:24px;background:#141415}
+.bars{display:flex;gap:4px;align-items:flex-end}.bars i{width:5px;background:#1D1B18;border-radius:1.5px}.bat{width:34px;height:16px;border-radius:5px;border:2px solid rgba(29,27,24,.4);margin-left:8px;position:relative}.bat::after{content:"";position:absolute;inset:2px;background:#1D1B18;border-radius:2px}
+.screen img{display:block;width:580px}
+.dark .screen{background:#0B141A}.dark .status{color:#E9EDEF}.dark .bars i,.dark .bat::after{background:#E9EDEF}.dark .bat{border-color:rgba(233,237,239,.45)}
+</style></head><body>
+<div class="phone"><div class="screen"><div class="status"><span>9:41</span><span class="island"></span><span class="bars"><i style="height:7px"></i><i style="height:10px"></i><i style="height:13px"></i><i style="height:16px"></i><span class="bat"></span></span></div><img id="i" alt=""></div></div>
+<script>const q=new URLSearchParams(location.hash.slice(1));document.documentElement.style.setProperty('--bg','#'+q.get('bg'));document.getElementById('i').src='caps/'+q.get('s')+'.png';if(q.get('dark'))document.body.classList.add('dark');if(q.get('sbg'))document.querySelector('.screen').style.background='#'+q.get('sbg');</script>
+</body></html>

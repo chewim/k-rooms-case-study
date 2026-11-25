@@ -12,3 +12,9 @@ assets/img/pujobaixo-card-original.jpg
 prueba-murmuracion.html
 prueba-murmuracion.css
 prueba-murmuracion.js
+
+# Portfolio (ciudad): originales sin anonimizar y salidas temporales de las herramientas.
+# Viven solo en el Mac de David; el repo es público.
+herramientas/originales/
+herramientas/_app/
+herramientas/caps/
