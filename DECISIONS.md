@@ -158,6 +158,8 @@ Lo que hoy es verdad, en una línea cada cosa; el porqué está en la entrada qu
 
 **Capas de la portada en móvil: `.hero` aísla su contenido (2026-11-25).** Las tarjetas del mapa (`.mcards`, z-index 16 en móvil) y el `h1` (16) pasaban por encima de la barra superior (`.back-nav`, 15) al hacer scroll, porque `.hero` no creaba contexto de apilamiento. `isolation:isolate` en `.hero`: todo el mapa queda bajo la barra y bajo la botonera inferior (`.fab`, 14). Descartado: subir el z-index de la barra (frágil, obliga a perseguir números).
 
+**Imagen para compartir de la portada: el mapa inicial (2026-11-25).** La portada no tenía etiquetas `og:` y LinkedIn la mostraba sin imagen. Se añade Open Graph y `twitter:card` en `index.html` (y `en/`, vía la tabla de traducción) con una captura del mapa inicial a 1200×630: nombre, rol, frase y los tres pins, sin botonera ni selector de idioma (`img/og-portada.jpg` y `img/og-portada-en.jpg`, ~115 KB). Pendiente: el resto de páginas del portfolio siguen sin `og:`.
+
 ## Errores que condicionan cómo trabajar
 
 - `git add -A` subió un PNG de 1,7 MB con extensión `.jpg`. Ahora: revisar `git status` y optimizar antes de commitear. El blob queda en el historial (no se reescribió).
